@@ -14,8 +14,8 @@ def standalone_chapter():
     catalog = (ROOT / "chapters/sources.md").read_text(encoding="utf-8")
     # An empty anchor before a heading would be printed on the preceding sheet.
     chapter = re.sub(
-        r'^(<a id="v19-p\d+"></a>)\n+([#]{1,6} )',
-        r'\2\1', chapter, flags=re.MULTILINE,
+        r'^<a id="(v19-p\d+)"></a>\n+(#{1,6} [^\n]+)$',
+        r'\2 {#\1}', chapter, flags=re.MULTILINE,
     )
 
     def primary_source(match):
@@ -53,7 +53,7 @@ def main():
         html = work / "chapter.html"
         pdf = work / "chapter.pdf"
         subprocess.run([
-            pandoc, "--from=gfm", "--to=html5", "--standalone",
+            pandoc, "--from=gfm+attributes", "--to=html5", "--standalone",
             "--section-divs", "--embed-resources", "--metadata", "lang=ru",
             "--metadata", "pagetitle=Пруд у Вавилова, 86",
             "--metadata", "author=Даша", "--template", str(ROOT / "print/chapter.html"),
