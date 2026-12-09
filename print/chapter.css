@@ -1,0 +1,33 @@
+@page {
+  size: A4 portrait;
+  margin: 16mm 17mm 16mm;
+  @top-left {
+    content: "ВАВИЛОВА, 86   /   ИСТОРИЯ КВАРТАЛА";
+    color: #38635f; font: bold 7.5pt Arial, sans-serif; letter-spacing: .055em;
+  }
+  @bottom-left { content: "От села Семёновского до городского квартала"; color: #616a64; font: 7.5pt Arial, sans-serif; }
+  @bottom-right { content: counter(page); color: #38635f; font: bold 8pt Arial, sans-serif; }
+}
+@page portrait { size: A4 portrait; }
+@page wide { size: A4 landscape; margin: 13mm 16mm 13mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #202d2c; font: 11pt/1.38 Georgia, "Times New Roman", serif; }
+h1, h2, h3 { margin: 0; color: #173f3d; break-after: avoid; }
+h1 { font-size: 27pt; line-height: 1.08; margin-bottom: 4mm; }
+h2 { font-size: 20pt; line-height: 1.12; margin-bottom: 3.5mm; }
+h3 { font: bold 11.2pt/1.2 Arial, sans-serif; margin: 3.4mm 0 1.6mm; }
+p { margin: 1.8mm 0; orphans: 2; widows: 2; }
+a { color: #145e5a; text-decoration: underline; text-decoration-thickness: .45pt; }
+section.level1 { page: wide; }
+section.level2 { break-before: page; }
+section.level2:first-of-type { break-before: auto; }
+section.level2:nth-of-type(n + 3) { page: portrait; }
+.figure, .comparison { break-inside: avoid; }
+.figure { margin: 2mm 0 3mm; }
+.figure p { margin: 0; }
+.figure img { display: block; max-width: 100%; max-height: 116mm; width: auto; margin: auto; }
+.figure p + p { color: #43504d; font: 9pt/1.28 Arial, sans-serif; margin-top: 1.2mm; }
+.figure em { font-style: normal; }
+.comparison { display: flex; gap: 6mm; align-items: flex-start; margin: 2mm 0; }
+.comparison > .figure { width: calc((100% - 6mm) / 2); margin: 0; }
+.comparison img { object-fit: contain; width: 100%; max-height: 78mm; }
